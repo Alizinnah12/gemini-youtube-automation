@@ -52,7 +52,7 @@ def get_pexels_image(query, video_type):
             "per_page": 3
         }
         response = headers = {"User-Agent": "Mozilla/5.0"}
-        response = requests.get("https://pixabay.com", params=params, timeout=15)
+        response = requests.get("https://pixabay.com", headers=headers, params=params, timeout=15)
         response.raise_for_status()
         data = response.json()
         if data.get('hits'):
