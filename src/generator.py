@@ -51,6 +51,7 @@ def get_pexels_image(query, video_type):
             "orientation": orientation,
             "per_page": 3
         }
+        response = headers = {"User-Agent": "Mozilla/5.0"}
         response = requests.get("https://pixabay.com", params=params, timeout=15)
         response.raise_for_status()
         data = response.json()
